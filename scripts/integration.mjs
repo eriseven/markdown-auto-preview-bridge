@@ -1,0 +1,79 @@
+import { cp, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { spawnSync } from 'node:child_process';
+import { downloadAndUnzipVSCode, runTests } from '@vscode/test-electron';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const mode = process.argv[2] ?? 'integration';
+const suite = mode === 'visual' ? 'visual' : mode === 'installed' ? 'install' : mode === 'missing' || mode === 'untrusted' ? 'guards' : 'run';
+const suitePath = path.join(root, `dist/${mode}.cjs`);
+if (mode !== 'p0') await build({ entryPoints: [path.join(root, `test/integration/${suite}.ts`)],
+  outfile: suitePath, bundle: true, platform: 'node', format: 'cjs', target: 'node18', external: ['vscode'] });
+const version = process.env.VSCODE_TEST_VERSION ?? '1.148.0';
+const mpe = process.env.MPE_EXTENSION_PATH ?? path.join(process.env.USERPROFILE ?? '', '.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.41');
+const localCode = process.env.VSCODE_EXECUTABLE_PATH ?? (version === '1.148.0'
+  ? path.join(process.env.LOCALAPPDATA ?? '', 'Programs/Microsoft VS Code/Code.exe') : undefined);
+await mkdir(path.join(root, '.test-runtime'), { recursive: true });
+await mkdir(path.join(root, 'artifacts'), { recursive: true });
+const sandbox = await mkdtemp(path.join(root, '.test-runtime', `${mode}-${version}-`));
+const extensions = path.join(sandbox, 'extensions');
+const userData = path.join(sandbox, 'user-data');
+const home = path.join(sandbox, 'home');
+const workspace = path.join(sandbox, 'workspace');
+await mkdir(path.join(userData, 'User'), { recursive: true });
+await mkdir(home, { recursive: true });
+await mkdir(extensions, { recursive: true });
+await cp(path.join(root, 'test/fixtures'), workspace, { recursive: true });
+const manifest = JSON.parse(await readFile(path.join(mpe, 'package.json'), 'utf8'));
+if (mode !== 'missing') await cp(mpe, path.join(extensions, `${manifest.publisher}.${manifest.name}-${manifest.version}`), { recursive: true });
+await writeFile(path.join(userData, 'User/settings.json'), JSON.stringify({
+  'workbench.startupEditor': 'none',
+  'security.workspace.trust.enabled': mode === 'untrusted',
+  'security.workspace.trust.startupPrompt': 'never',
+  'extensions.autoUpdate': false,
+  'extensions.autoCheckUpdates': false,
+  'update.mode': 'none',
+  'telemetry.telemetryLevel': 'off',
+  'chat.disableAIFeatures': true,
+  'markdown-preview-enhanced.automaticallyShowPreviewOfMarkdownBeingEdited': false,
+  'markdown-preview-enhanced.previewMode': 'Multiple Previews'
+}, null, 2));
+const vscodeExecutablePath = localCode ?? await downloadAndUnzipVSCode(version);
+if (mode === 'installed' || mode === 'visual') {
+  const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  const vsix = path.join(root, 'artifacts', `${pkg.name}-${pkg.version}.vsix`);
+  const cli = process.platform === 'win32' ? path.join(path.dirname(vscodeExecutablePath), 'bin/code.cmd') : vscodeExecutablePath;
+  const args = ['--user-data-dir', userData, '--extensions-dir', extensions, '--install-extension', vsix, '--force'];
+  const quote = value => `"${value.replaceAll('"', '')}"`;
+  const installed = spawnSync(process.platform === 'win32' ? quote(cli) : cli,
+    process.platform === 'win32' ? args.map(quote) : args,
+    { shell: process.platform === 'win32', stdio: 'inherit' });
+  if (installed.status !== 0) throw new Error(`VSIX installation failed (${installed.status})`);
+}
+const options = {
+  vscodeExecutablePath,
+  extensionDevelopmentPath: ['p0', 'installed', 'visual'].includes(mode) ? path.join(root, 'test/p0') : root,
+  extensionTestsPath: mode === 'p0' ? path.join(root, 'test/p0/run.cjs') : suitePath,
+  extensionTestsEnv: {
+    BRIDGE_REPORT: path.join(root, `artifacts/${mode}-${version}.json`),
+    BRIDGE_TEST_MODE: mode,
+    BRIDGE_CAPTURE: process.env.BRIDGE_CAPTURE ?? '',
+    BRIDGE_CAPTURE_DELAY_MS: process.env.BRIDGE_CAPTURE_DELAY_MS ?? '1800',
+    BRIDGE_ROOT: root,
+    USERPROFILE: home, HOME: home
+  },
+  launchArgs: [workspace, '--user-data-dir', userData, '--extensions-dir', extensions,
+    ...(mode === 'untrusted' ? [] : ['--disable-workspace-trust']),
+    '--skip-welcome', '--skip-release-notes', '--disable-updates', '--no-sandbox']
+};
+if (mode === 'untrusted') {
+  // test-electron 3.1.0 unconditionally adds --disable-workspace-trust.
+  // Use the documented Extension Host CLI for this one test, with the same isolation.
+  const result = spawnSync(vscodeExecutablePath, [...options.launchArgs,
+    `--extensionDevelopmentPath=${options.extensionDevelopmentPath}`,
+    `--extensionTestsPath=${options.extensionTestsPath}`],
+    { stdio: 'inherit', env: { ...process.env, ...options.extensionTestsEnv } });
+  if (result.status !== 0) throw new Error(`Restricted-mode host failed (${result.status})`);
+} else await runTests(options);

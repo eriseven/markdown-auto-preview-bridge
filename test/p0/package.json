@@ -1,0 +1,12 @@
+{
+  "name": "md-preview-bridge-probe",
+  "publisher": "local-md-preview-bridge",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.82.0" },
+  "main": "./extension.cjs",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": { "commands": [
+    { "command": "mdPreviewProbe.open", "title": "Probe: MPE" },
+    { "command": "mdPreviewProbe.source", "title": "Probe: Source" }
+  ] }
+}

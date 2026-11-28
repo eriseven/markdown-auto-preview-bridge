@@ -1,0 +1,70 @@
+{
+  "name": "markdown-auto-preview-bridge",
+  "displayName": "Markdown Auto Preview Bridge",
+  "description": "按文件范围自动用 Markdown Preview Enhanced 阅读 Markdown，保护编辑意图。",
+  "version": "0.1.3",
+  "publisher": "local-md-preview-bridge",
+  "private": true,
+  "license": "MIT",
+  "engines": { "vscode": "^1.82.0", "node": ">=22.17.0" },
+  "categories": ["Other"],
+  "main": "./dist/extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "mdPreviewBridge.previewNow", "title": "Markdown：立即用 MPE 预览", "icon": "$(open-preview)" },
+      { "command": "mdPreviewBridge.editSource", "title": "Markdown：编辑源码并在本会话豁免", "icon": "$(edit)" },
+      { "command": "mdPreviewBridge.pause", "title": "Markdown：暂停本窗口自动预览" },
+      { "command": "mdPreviewBridge.resume", "title": "Markdown：恢复本窗口自动预览" },
+      { "command": "mdPreviewBridge.clearCurrentExemption", "title": "Markdown：清除当前文件保护记录" },
+      { "command": "mdPreviewBridge.showDiagnostics", "title": "Markdown：显示自动预览诊断" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "mdPreviewBridge.editSource", "when": "resourceExtname =~ /\\.(md|markdown)$/i", "group": "navigation@20" }
+      ],
+      "editor/title/context": [
+        { "command": "mdPreviewBridge.previewNow", "when": "resourceExtname =~ /\\.(md|markdown)$/i", "group": "mdPreviewBridge@1" },
+        { "command": "mdPreviewBridge.editSource", "when": "resourceExtname =~ /\\.(md|markdown)$/i", "group": "mdPreviewBridge@2" }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown Auto Preview Bridge",
+      "properties": {
+        "mdPreviewBridge.enabled": { "type": "boolean", "default": true, "scope": "window", "description": "允许按文件范围自动用 MPE 预览。所有来源同范围生效，并非识别 Codex 来源。" },
+        "mdPreviewBridge.include": { "type": "array", "items": { "type": "string" }, "default": ["**/*.md", "**/*.markdown"], "scope": "window", "description": "相对最长包含根的 glob，大小写敏感。空数组表示不自动处理任何文件。" },
+        "mdPreviewBridge.exclude": { "type": "array", "items": { "type": "string" }, "default": ["**/node_modules/**", "**/.git/**"], "scope": "window", "description": "排除 glob，优先于 include。" },
+        "mdPreviewBridge.additionalRoots": { "type": "array", "items": { "type": "string" }, "default": [], "scope": "window", "description": "额外绝对本地目录 URI，例如 file:///C:/Documents/Codex。建议写入用户设置。拒绝 query/fragment。" },
+        "mdPreviewBridge.skipNonDefaultSelection": { "type": "boolean", "default": false, "scope": "window", "description": "保留非起点或非空选区，避免覆盖带位置链接。关闭也不保证预览锚点定位。" },
+        "mdPreviewBridge.previewOnReopen": { "type": "boolean", "default": true, "scope": "window", "description": "成功预览并清理源码后，允许再次新开该文件的源码标签触发自动预览。适用于重复点击聊天链接；所有入口同样生效。编辑请使用编辑源码命令；实际修改、失败、启动已有标签仍受保护。" },
+        "mdPreviewBridge.logLevel": { "type": "string", "enum": ["off", "info", "debug"], "default": "info", "scope": "window", "description": "日志等级；debug 可包含完整 URI，任何等级均不记录正文。" }
+      }
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": "limited", "description": "不受信任时仅提供诊断和会话控制，不委托 MPE 预览。" },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "scripts": {
+    "check": "tsc --noEmit && eslint src test --max-warnings 0",
+    "test:unit": "node scripts/unit.mjs",
+    "build": "node scripts/build.mjs",
+    "test:p0": "node scripts/integration.mjs p0",
+    "test:integration": "node scripts/integration.mjs",
+    "package": "node scripts/package.mjs",
+    "vscode:prepublish": "npm run check && npm run build"
+  },
+  "dependencies": { "picomatch": "4.0.7" },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/picomatch": "4.0.3",
+    "@types/vscode": "1.82.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}
