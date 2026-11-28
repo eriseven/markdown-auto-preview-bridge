@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5 — 2026-11-28
+
+- Prepare the first Marketplace release under publisher `eriseven`, with an original icon and repository/support links.
+- Update installation instructions and tests for the new extension ID.
+- 准备以 eriseven 发布首个市场版本，添加原创图标、源码与反馈入口。
+- 更新安装说明及新扩展 ID 的测试；本地测试版用户需禁用或卸载旧版。
+
 ## 0.1.4 — 2026-11-28
 
 - Bilingual English/Chinese README with language navigation.

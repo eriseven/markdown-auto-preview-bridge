@@ -32,7 +32,7 @@ export async function run(): Promise<void> {
   const report: Record<string, unknown> = { vscode: vscode.version, node: process.version, platform: process.platform,
     cases: results, rendering: 'NOT_RUN', codex: 'NOT_RUN', warmCustomTabMs: [] };
   const snapshots = new VscodeSnapshot();
-  const extension = vscode.extensions.getExtension<{ diagnostics(): Summary }>('local-md-preview-bridge.markdown-auto-preview-bridge');
+  const extension = vscode.extensions.getExtension<{ diagnostics(): Summary }>('eriseven.markdown-auto-preview-bridge');
   assert.ok(extension);
   report.bridgeVersion = (extension.packageJSON as { version: string }).version;
   const api = await extension.activate();

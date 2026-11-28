@@ -13,7 +13,7 @@ export async function run(): Promise<void> {
   const config = vscode.workspace.getConfiguration('mdPreviewBridge');
   try {
     assert.equal(vscode.env.language, locale);
-    const extension = vscode.extensions.getExtension('local-md-preview-bridge.markdown-auto-preview-bridge');
+    const extension = vscode.extensions.getExtension('eriseven.markdown-auto-preview-bridge');
     assert.ok(extension); assert.ok(extension.extensionPath.includes(`${path.sep}extensions${path.sep}`));
     await extension.activate();
     report.version = (extension.packageJSON as { version: string }).version;

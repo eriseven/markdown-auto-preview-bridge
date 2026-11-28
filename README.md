@@ -11,12 +11,14 @@ Automatically preview Markdown files with **Markdown Preview Enhanced (MPE)**. R
 ### Get started
 
 1. Install and enable [Markdown Preview Enhanced](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced).
-2. In VS Code Extensions, choose **… → Install from VSIX**, select this extension's `.vsix` file, and reload if prompted.
+2. Install **Markdown Auto Preview Bridge** by **eriseven** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=eriseven.markdown-auto-preview-bridge), and reload if prompted.
 3. Open a trusted local project folder, then open a Markdown file.
 
 By default, all `.md` and `.markdown` files in the project are eligible, except those in `node_modules` and `.git`. **No extra configuration is needed.**
 
 Requires Windows desktop VS Code 1.82 or later. Commands and messages follow your VS Code display language: English, Simplified Chinese or Traditional Chinese. Other languages use English.
+
+You can also install a downloaded `.vsix` through **Extensions → … → Install from VSIX**. If you used the earlier local test version (`local-md-preview-bridge`), disable or uninstall it before enabling this version to avoid running two copies.
 
 ### Read links from chat
 
@@ -59,12 +61,14 @@ To stop using the extension, disable or uninstall it from the Extensions view.
 ### 开始使用
 
 1. 安装并启用 [Markdown Preview Enhanced](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced)。
-2. 在 VS Code 扩展面板点击 **… → 从 VSIX 安装**，选择本插件的 `.vsix` 文件，按提示重载窗口。
+2. 从 [VS Code 插件市场](https://marketplace.visualstudio.com/items?itemName=eriseven.markdown-auto-preview-bridge)安装 **eriseven** 发布的 **Markdown Auto Preview Bridge**，按提示重载窗口。
 3. 打开一个受信任的本地项目文件夹，再打开 Markdown 文件。
 
 **默认自动预览项目中的 `.md` 和 `.markdown` 文件**，跳过 `node_modules` 和 `.git` 文件夹。安装后即可使用，无需额外配置。
 
 适用于 Windows 本地桌面版 VS Code 1.82 及以上版本。命令与提示跟随 VS Code 显示语言，支持英文、简体中文和繁体中文；其他语言默认英文。
+
+也可通过 **扩展 → … → 从 VSIX 安装** 安装下载的 `.vsix` 文件。若用过早期本地测试版（`local-md-preview-bridge`），请先禁用或卸载旧版，避免两个版本同时运行。
 
 ### 阅读聊天中的文档链接
 

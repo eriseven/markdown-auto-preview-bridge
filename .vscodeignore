@@ -5,6 +5,7 @@
 !LICENSE
 !THIRD_PARTY_NOTICES.md
 !dist/extension.js
+!assets/icon.png
 !package.nls.json
 !package.nls.zh-cn.json
 !package.nls.zh-tw.json

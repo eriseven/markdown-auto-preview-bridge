@@ -16,7 +16,7 @@ export async function run(): Promise<void> {
   const artifacts = path.join(process.env.BRIDGE_ROOT!, 'artifacts/visual');
   await mkdir(artifacts, { recursive: true });
   try {
-    const extension = vscode.extensions.getExtension('local-md-preview-bridge.markdown-auto-preview-bridge');
+    const extension = vscode.extensions.getExtension('eriseven.markdown-auto-preview-bridge');
     assert.ok(extension); await extension.activate();
     const run = async (name: string, mode: string, b: boolean, cold: boolean): Promise<void> => {
       const base = await vscode.workspace.fs.readFile(vscode.Uri.joinPath(workspace, 'outputs', b ? 'second.md' : 'basic.md'));

@@ -7,7 +7,7 @@ export async function run(): Promise<void> {
   const mode = process.env.BRIDGE_TEST_MODE;
   const report: Record<string, unknown> = { mode, vscode: vscode.version, trusted: vscode.workspace.isTrusted };
   try {
-    const extension = vscode.extensions.getExtension('local-md-preview-bridge.markdown-auto-preview-bridge');
+    const extension = vscode.extensions.getExtension('eriseven.markdown-auto-preview-bridge');
     assert.ok(extension); await extension.activate();
     if (mode === 'missing') assert.equal(vscode.extensions.getExtension(MPE_EXTENSION), undefined);
     else assert.equal(vscode.workspace.isTrusted, false);

@@ -25,7 +25,7 @@ export async function run(): Promise<void> {
     associations: vscode.workspace.getConfiguration('workbench').get('editorAssociations')
   });
   try {
-    const extension = vscode.extensions.getExtension('local-md-preview-bridge.markdown-auto-preview-bridge');
+    const extension = vscode.extensions.getExtension('eriseven.markdown-auto-preview-bridge');
     assert.ok(extension); assert.ok(extension.extensionPath.includes(`${path.sep}extensions${path.sep}`));
     report.installedPath = extension.extensionPath; report.version = (extension.packageJSON as { version: string }).version;
     await extension.activate(); const beforeSettings = settings();
