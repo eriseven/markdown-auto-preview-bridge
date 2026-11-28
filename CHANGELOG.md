@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 — 2026-11-28
+
+- Bilingual English/Chinese README with language navigation.
+- Commands, settings, status bar and messages follow the VS Code display language: English, Simplified Chinese and Traditional Chinese; English fallback.
+- 介绍页改为中英双语，顶部提供语言跳转。
+- 命令、设置、状态栏及提示支持简体/繁体中文，其他显示语言默认英文。
+
 ## 0.1.3 — 2026-11-28
 
 - 新安装默认预览项目内所有 Markdown，支持带位置的链接和重复打开，无需额外配置。

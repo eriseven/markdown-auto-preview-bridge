@@ -16,7 +16,7 @@ export function registerCommands(context: vscode.ExtensionContext, scheduler: Sc
       const result = await action(args);
       diagnostics.refresh();
       if (typeof result === 'string' && /^[A-Z_]+$/.test(result)) {
-        void vscode.window.showInformationMessage(`Markdown：${describe(result)}`).then(undefined, () => undefined);
+        void vscode.window.showInformationMessage(vscode.l10n.t('Markdown: {0}', describe(result))).then(undefined, () => undefined);
       }
       return result;
     }));

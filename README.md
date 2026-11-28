@@ -1,10 +1,62 @@
 # Markdown Auto Preview Bridge
 
+[English](#english) | [简体中文](#简体中文)
+
+## English
+
+**Open Markdown. Start reading.**
+
+Automatically preview Markdown files with **Markdown Preview Enhanced (MPE)**. Read project documentation or open document links from Codex chats without switching to preview manually.
+
+### Get started
+
+1. Install and enable [Markdown Preview Enhanced](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced).
+2. In VS Code Extensions, choose **… → Install from VSIX**, select this extension's `.vsix` file, and reload if prompted.
+3. Open a trusted local project folder, then open a Markdown file.
+
+By default, all `.md` and `.markdown` files in the project are eligible, except those in `node_modules` and `.git`. **No extra configuration is needed.**
+
+Requires Windows desktop VS Code 1.82 or later. Commands and messages follow your VS Code display language: English, Simplified Chinese or Traditional Chinese. Other languages use English.
+
+### Read links from chat
+
+Links with line positions and repeated opens are supported by default. The link must open a local file in the current VS Code window. The preview may not scroll to the linked line.
+
+The same behavior applies to Explorer and other entry points. To customize it, search for `mdPreviewBridge` in Settings.
+
+### Edit a document
+
+Run **Markdown: Edit Source and Keep Editing for This Session** from the Command Palette (`Ctrl+Shift+P`), or click the pencil button on the Markdown tab.
+
+The file stays in editing mode, even after closing and reopening it. To read it again, run **Markdown: Preview Now with MPE**.
+
+Your document contents are never changed, automatically saved or discarded by this extension.
+
+### Common actions
+
+| Action | Command |
+| --- | --- |
+| Preview the current file | Markdown: Preview Now with MPE |
+| Pause automatic previews | Markdown: Pause Auto Preview in This Window |
+| Resume automatic previews | Markdown: Resume Auto Preview in This Window |
+| Find out why preview was skipped | Markdown: Show Auto Preview Diagnostics |
+
+### Preview not opening?
+
+- Check that MPE is enabled, the workspace is trusted, and the file is within your configured scope.
+- Source tabs already open at startup, files being edited or containing unsaved changes, and comparison views stay in source view.
+- Try **Markdown: Preview Now with MPE**. Handle any unsaved changes yourself first.
+- If needed, run **Markdown: Show Auto Preview Diagnostics** and share the diagnostic output when reporting the issue.
+
+To stop using the extension, disable or uninstall it from the Extensions view.
+
+## 简体中文
+
 **打开 Markdown，直接阅读预览。**
 
 配合 **Markdown Preview Enhanced（MPE）**，自动将打开的 Markdown 文件切换为预览。适合阅读项目文档，以及从 Codex 聊天中点击文档链接。
 
-## 开始使用
+### 开始使用
 
 1. 安装并启用 [Markdown Preview Enhanced](https://marketplace.visualstudio.com/items?itemName=shd101wyy.markdown-preview-enhanced)。
 2. 在 VS Code 扩展面板点击 **… → 从 VSIX 安装**，选择本插件的 `.vsix` 文件，按提示重载窗口。
@@ -12,9 +64,9 @@
 
 **默认自动预览项目中的 `.md` 和 `.markdown` 文件**，跳过 `node_modules` 和 `.git` 文件夹。安装后即可使用，无需额外配置。
 
-适用于 Windows 本地桌面版 VS Code 1.82 及以上版本。
+适用于 Windows 本地桌面版 VS Code 1.82 及以上版本。命令与提示跟随 VS Code 显示语言，支持英文、简体中文和繁体中文；其他语言默认英文。
 
-## 阅读聊天中的文档链接
+### 阅读聊天中的文档链接
 
 默认支持：
 
@@ -26,7 +78,7 @@
 
 需要调整预览范围或行为时，在 VS Code 设置中搜索 `mdPreviewBridge`。
 
-## 想编辑文档？
+### 想编辑文档？
 
 按 `Ctrl+Shift+P`，运行 **Markdown：编辑源码并在本会话豁免**，或点击 Markdown 标签右上角的铅笔按钮。
 
@@ -34,7 +86,7 @@
 
 插件不会修改正文，也不会自动保存或丢弃你的修改。
 
-## 常用操作
+### 常用操作
 
 在命令面板中搜索以下命令：
 
@@ -45,7 +97,7 @@
 | 重新开启自动预览 | Markdown：恢复本窗口自动预览 |
 | 查看未预览的原因 | Markdown：显示自动预览诊断 |
 
-## 没有自动预览？
+### 没有自动预览？
 
 - 确认 MPE 已启用，项目已受信任，文件位于设置的预览范围内。
 - 启动时已经打开的文档、正在编辑或含未保存修改的文档、文件对比页面，会保持源码显示。

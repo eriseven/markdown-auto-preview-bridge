@@ -26,7 +26,7 @@ export class UriPolicy {
       this.include = config.include.length ? picomatch(config.include, options) : () => false;
       this.exclude = config.exclude.length ? picomatch(config.exclude, options) : () => false;
     } catch {
-      this.errors.push('include/exclude 含无效 glob');
+      this.errors.push('include/exclude contains an invalid glob pattern.');
     }
   }
   matches(resource: Resource): boolean {

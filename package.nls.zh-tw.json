@@ -1,0 +1,18 @@
+{
+  "extension.description": "自動用 Markdown Preview Enhanced 閱讀 Markdown，同時保留你的編輯選擇。",
+  "command.previewNow": "Markdown：立即用 MPE 預覽",
+  "command.editSource": "Markdown：編輯原始碼並在本工作階段豁免",
+  "command.pause": "Markdown：暫停本視窗自動預覽",
+  "command.resume": "Markdown：恢復本視窗自動預覽",
+  "command.clearCurrentExemption": "Markdown：清除目前檔案保護記錄",
+  "command.showDiagnostics": "Markdown：顯示自動預覽診斷",
+  "configuration.title": "Markdown 自動預覽",
+  "setting.enabled": "自動用 MPE 預覽符合範圍的 Markdown 檔案，適用於所有開啟方式。",
+  "setting.include": "要預覽的檔案比對規則，相對於最近的包含根目錄。區分大小寫；空清單表示不自動比對檔案。",
+  "setting.exclude": "要排除的檔案比對規則，優先於包含規則。",
+  "setting.additionalRoots": "額外本機資料夾 URI，例如 file:///C:/Documents/Codex。使用絕對目錄，不支援查詢參數或片段。",
+  "setting.skipNonDefaultSelection": "連結選取文字或將游標定位到非起點時保持原始碼。關閉後也不保證預覽捲動到對應位置。",
+  "setting.previewOnReopen": "已成功預覽的檔案在新原始碼索引標籤中開啟時再次自動預覽。需要編輯請使用編輯原始碼命令；已編輯檔案、失敗和啟動時已有的索引標籤仍受保護。",
+  "setting.logLevel": "記錄等級。debug 可能包含完整檔案 URI；任何等級均不記錄內文。",
+  "workspace.untrusted": "不受信任的工作區僅提供診斷和工作階段控制，不開啟 MPE 預覽。"
+}

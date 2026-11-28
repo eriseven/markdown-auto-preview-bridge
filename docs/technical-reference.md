@@ -4,12 +4,12 @@
 
 按文件范围，把当前 Markdown 源码阅读焦点交给 **Markdown Preview Enhanced（MPE）**。提供可靠的编辑豁免、暂停和诊断。
 
-**当前交付：0.1.3 本地预览版。** 默认覆盖项目内全部 Markdown，允许定位链接和重复打开。历史修复与验证见同目录 `fix-0.1.1.md`、`fix-0.1.2.md`；本版记录见 `release-0.1.3.md`。
+**当前交付：0.1.4 本地预览版。** 默认覆盖项目内全部 Markdown，允许定位链接和重复打开。介绍页中英双语；界面支持英文、简体及繁体中文。历史修复与验证见同目录 `fix-0.1.1.md`、`fix-0.1.2.md`、`release-0.1.3.md`；本版记录见 `release-0.1.4.md`。
 
 ## 安装与使用
 
 1. 在 VS Code 扩展面板安装并启用 **Markdown Preview Enhanced**（`shd101wyy.markdown-preview-enhanced`）。桥接不强制安装依赖。
-2. 扩展面板 `… → 从 VSIX 安装`，选择 `artifacts/markdown-auto-preview-bridge-0.1.3.vsix`，按提示重载窗口。
+2. 扩展面板 `… → 从 VSIX 安装`，选择 `artifacts/markdown-auto-preview-bridge-0.1.4.vsix`，按提示重载窗口。
 3. 打开可信本地工作区；在扩展激活后打开根目录下 `outputs/a.md`，合格源码会自动打开 MPE。
 4. 要编辑：命令面板运行 **Markdown：编辑源码并在本会话豁免**，或点 Markdown 标签右上角的铅笔按钮。
 

@@ -1,0 +1,18 @@
+{
+  "extension.description": "Automatically open Markdown in Markdown Preview Enhanced while keeping editing under your control.",
+  "command.previewNow": "Markdown: Preview Now with MPE",
+  "command.editSource": "Markdown: Edit Source and Keep Editing for This Session",
+  "command.pause": "Markdown: Pause Auto Preview in This Window",
+  "command.resume": "Markdown: Resume Auto Preview in This Window",
+  "command.clearCurrentExemption": "Markdown: Clear Protection for Current File",
+  "command.showDiagnostics": "Markdown: Show Auto Preview Diagnostics",
+  "configuration.title": "Markdown Auto Preview Bridge",
+  "setting.enabled": "Automatically preview matching Markdown files with MPE, regardless of how they were opened.",
+  "setting.include": "File patterns to preview, relative to the closest containing root. Case-sensitive; an empty list disables automatic matching.",
+  "setting.exclude": "File patterns to exclude. Exclusions take priority over included patterns.",
+  "setting.additionalRoots": "Additional local folder URIs, such as file:///C:/Documents/Codex. Use absolute folders without query strings or fragments.",
+  "setting.skipNonDefaultSelection": "Keep source view when a link selects text or places the cursor away from the beginning. Turning this off does not guarantee scrolling the preview to that position.",
+  "setting.previewOnReopen": "Preview successfully converted files again when opened in a new source tab. Use the Edit Source command to keep editing. Edited files, failures and startup tabs remain protected.",
+  "setting.logLevel": "Logging level. Debug may include full file URIs; document contents are never logged.",
+  "workspace.untrusted": "Only diagnostics and session controls are available in untrusted workspaces; MPE previews are disabled."
+}

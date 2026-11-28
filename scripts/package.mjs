@@ -14,8 +14,10 @@ const list = spawnSync(process.execPath, [cli, 'ls', '--no-dependencies'], { enc
 if (list.status !== 0) throw new Error(list.stderr);
 console.log(list.stdout);
 const files = list.stdout.trim().split(/\r?\n/).filter(Boolean);
-const allowed = new Set(['package.json', 'README.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'dist/extension.js']);
-if (files.some(f => !allowed.has(f)) || !files.includes('dist/extension.js')) throw new Error('Unexpected VSIX payload');
+const allowed = new Set(['package.json', 'README.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'dist/extension.js',
+  'package.nls.json', 'package.nls.zh-cn.json', 'package.nls.zh-tw.json',
+  'l10n/bundle.l10n.zh-cn.json', 'l10n/bundle.l10n.zh-tw.json']);
+if (files.some(f => !allowed.has(f)) || [...allowed].some(f => !files.includes(f))) throw new Error('Unexpected or missing VSIX payload');
 await writeFile('artifacts/vsix-files.txt', `${files.join('\n')}\n`);
 const output = `artifacts/${pkg.name}-${pkg.version}.vsix`;
 const result = spawnSync(process.execPath, [cli, 'package', '--no-dependencies', '--allow-missing-repository',

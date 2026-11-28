@@ -13,16 +13,16 @@ export function loadConfiguration(): { config: Config; policy: UriPolicy } {
   for (const key of ['include', 'exclude', 'additionalRoots'] as const) {
     const value = settings.get<unknown>(key, DEFAULT_CONFIG[key]);
     if (Array.isArray(value) && value.every(v => typeof v === 'string' && v.length > 0)) config[key] = value;
-    else { config[key] = []; config.errors.push(`${key} 必须是非空字符串组成的数组（允许空数组）`); }
+    else { config[key] = []; config.errors.push(vscode.l10n.t('{0} must be an array of non-empty strings (an empty array is allowed).', key)); }
   }
   for (const key of ['enabled', 'skipNonDefaultSelection', 'previewOnReopen'] as const) {
     const value = settings.get<unknown>(key, DEFAULT_CONFIG[key]);
     if (typeof value === 'boolean') config[key] = value;
-    else config.errors.push(`${key} 必须是 boolean`);
+    else config.errors.push(vscode.l10n.t('{0} must be a boolean.', key));
   }
   const logLevel = settings.get<unknown>('logLevel', 'info');
   if (logLevel === 'off' || logLevel === 'info' || logLevel === 'debug') config.logLevel = logLevel;
-  else config.errors.push('logLevel 必须是 off/info/debug');
+  else config.errors.push(vscode.l10n.t('logLevel must be off, info or debug.'));
   const roots = (vscode.workspace.workspaceFolders ?? []).map(f => resourceOf(f.uri));
   for (const input of config.additionalRoots) {
     try {
@@ -32,11 +32,11 @@ export function loadConfiguration(): { config: Config; policy: UriPolicy } {
           (uri.authority ? !/^\/[^/]+/.test(uri.path) : !/^\/[a-zA-Z]:\//.test(uri.path)) ||
           uri.path.split('/').some(p => p === '.' || p === '..') || /%(?![\da-fA-F]{2})/.test(input)) throw new Error();
       roots.push(resourceOf(uri));
-    } catch { config.errors.push('additionalRoots 含无效绝对本地目录 URI'); }
+    } catch { config.errors.push(vscode.l10n.t('additionalRoots contains an invalid absolute local folder URI.')); }
   }
   config.valid = config.errors.length === 0;
   const policy = new UriPolicy(config, roots);
-  config.errors.push(...policy.errors);
+  config.errors.push(...policy.errors.map(error => vscode.l10n.t(error)));
   config.valid = config.errors.length === 0;
   return { config, policy };
 }
