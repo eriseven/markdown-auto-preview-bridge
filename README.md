@@ -16,7 +16,7 @@ Automatically preview Markdown files with **Markdown Preview Enhanced (MPE)**. R
 
 By default, all `.md` and `.markdown` files in the project are eligible, except those in `node_modules` and `.git`. **No extra configuration is needed.**
 
-Requires Windows desktop VS Code 1.82 or later. Commands and messages follow your VS Code display language: English, Simplified Chinese or Traditional Chinese. Other languages use English.
+Requires local desktop VS Code 1.82 or later on Windows or macOS. Remote windows and VS Code for the Web are not supported. Commands and messages follow your VS Code display language: English, Simplified Chinese or Traditional Chinese. Other languages use English.
 
 You can also install a downloaded `.vsix` through **Extensions → … → Install from VSIX**. If you used the earlier local test version (`local-md-preview-bridge`), disable or uninstall it before enabling this version to avoid running two copies.
 
@@ -28,7 +28,7 @@ The same behavior applies to Explorer and other entry points. To customize it, s
 
 ### Edit a document
 
-Run **Markdown: Edit Source and Keep Editing for This Session** from the Command Palette (`Ctrl+Shift+P`), or click the pencil button on the Markdown tab.
+Run **Markdown: Edit Source and Keep Editing for This Session** from the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS), or click the pencil button on the Markdown tab.
 
 The file stays in editing mode, even after closing and reopening it. To read it again, run **Markdown: Preview Now with MPE**.
 
@@ -66,7 +66,7 @@ To stop using the extension, disable or uninstall it from the Extensions view.
 
 **默认自动预览项目中的 `.md` 和 `.markdown` 文件**，跳过 `node_modules` 和 `.git` 文件夹。安装后即可使用，无需额外配置。
 
-适用于 Windows 本地桌面版 VS Code 1.82 及以上版本。命令与提示跟随 VS Code 显示语言，支持英文、简体中文和繁体中文；其他语言默认英文。
+适用于 Windows 和 macOS 本地桌面版 VS Code 1.82 及以上版本，不支持远程窗口及网页版 VS Code。命令与提示跟随 VS Code 显示语言，支持英文、简体中文和繁体中文；其他语言默认英文。
 
 也可通过 **扩展 → … → 从 VSIX 安装** 安装下载的 `.vsix` 文件。若用过早期本地测试版（`local-md-preview-bridge`），请先禁用或卸载旧版，避免两个版本同时运行。
 
@@ -84,7 +84,7 @@ To stop using the extension, disable or uninstall it from the Extensions view.
 
 ### 想编辑文档？
 
-按 `Ctrl+Shift+P`，运行 **Markdown：编辑源码并在本会话豁免**，或点击 Markdown 标签右上角的铅笔按钮。
+按 `Ctrl+Shift+P`（macOS 为 `Cmd+Shift+P`），运行 **Markdown：编辑源码并在本会话豁免**，或点击 Markdown 标签右上角的铅笔按钮。
 
 该文件会保持编辑状态，关闭后重新打开也不会自动切回预览。想继续阅读时，运行 **Markdown：立即用 MPE 预览**。
 

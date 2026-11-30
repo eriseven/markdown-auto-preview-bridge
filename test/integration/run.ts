@@ -72,6 +72,7 @@ export async function run(): Promise<void> {
   };
   try {
     await check('manifest/runtime defaults and fixed command registration', async () => {
+      assert.equal(snapshots.read().supportedHost, true, 'local Windows/macOS desktop must be supported');
       const settings = loadConfiguration();
       assert.equal(settings.config.valid, true);
       for (const field of ['include', 'exclude', 'enabled', 'additionalRoots', 'skipNonDefaultSelection', 'previewOnReopen', 'logLevel'] as const) {
@@ -88,12 +89,13 @@ export async function run(): Promise<void> {
     });
     await check('T15/T20: invalid roots fail closed and explicit external root uses relative glob', async () => {
       const config = vscode.workspace.getConfiguration('mdPreviewBridge');
-      for (const value of ['relative/path', 'https://example.com/root', 'file:///C:/root?query', 'file:///C:/root#fragment']) {
+      for (const value of ['relative/path', 'https://example.com/root', 'file:///C:/root?query', 'file:///C:/root#fragment',
+        `${root.toString()}?query`, `${root.toString()}#fragment`, `${root.toString()}/../other`, `${root.toString()}/bad%root`]) {
         await config.update('additionalRoots', [value], vscode.ConfigurationTarget.Global);
         const loaded = loadConfiguration(); assert.equal(loaded.config.valid, false);
         assert.equal(loaded.policy.matches(resourceOf(basic)), false);
       }
-      const external = vscode.Uri.joinPath(root, '../external');
+      const external = vscode.Uri.joinPath(root, '../external 资料 # %');
       await config.update('additionalRoots', [external.toString()], vscode.ConfigurationTarget.Global);
       const loaded = loadConfiguration(); assert.equal(loaded.config.valid, true);
       assert.equal(loaded.policy.matches(resourceOf(vscode.Uri.joinPath(external, 'outputs/中文 # %.md'))), true);

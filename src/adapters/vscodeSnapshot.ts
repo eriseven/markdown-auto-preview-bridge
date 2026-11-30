@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { MPE_VIEW, Snapshot, TabSnapshot } from '../domain/types';
 import { resourceOf } from './configuration';
+import { isSupportedHost } from '../services/hostPolicy';
 
 export class VscodeSnapshot {
   private serial = 0;
@@ -36,7 +37,7 @@ export class VscodeSnapshot {
     }
     return {
       trusted: vscode.workspace.isTrusted,
-      supportedHost: process.platform === 'win32' && vscode.env.uiKind === vscode.UIKind.Desktop && !vscode.env.remoteName,
+      supportedHost: isSupportedHost(process.platform, vscode.env.uiKind === vscode.UIKind.Desktop, vscode.env.remoteName),
       active: active ? this.tab(active) : undefined,
       editorKey: editor ? resourceOf(editor.document.uri).key : undefined,
       editorColumn: editor?.viewColumn,

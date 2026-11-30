@@ -5,6 +5,13 @@ export function isMarkdown(resource: Resource): boolean {
   return /\.(md|markdown)$/i.test(resource.path);
 }
 
+export function isAbsoluteLocalRoot(resource: Resource, platform: NodeJS.Platform): boolean {
+  if (resource.scheme !== 'file' || resource.query || resource.path.split('/').some(p => p === '.' || p === '..')) return false;
+  // Windows accepts drive roots and UNC shares; macOS uses absolute POSIX paths.
+  if (platform === 'win32') return resource.authority ? /^\/[^/]+/.test(resource.path) : /^\/[a-zA-Z]:\//.test(resource.path);
+  return resource.authority === '' && resource.path.startsWith('/');
+}
+
 // Uri.toString normalizes Windows drive letters, but Uri.path may retain their input case.
 // Normalize just that platform component, never case-fold directory/file names.
 function matchPath(path: string): string {

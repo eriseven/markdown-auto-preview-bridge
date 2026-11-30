@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { Config, DEFAULT_CONFIG, Resource } from '../domain/types';
-import { UriPolicy } from '../services/uriPolicy';
+import { isAbsoluteLocalRoot, UriPolicy } from '../services/uriPolicy';
 
 export function resourceOf(uri: vscode.Uri): Resource {
   return { key: uri.with({ fragment: '' }).toString(), scheme: uri.scheme,
@@ -27,10 +27,8 @@ export function loadConfiguration(): { config: Config; policy: UriPolicy } {
   for (const input of config.additionalRoots) {
     try {
       const uri = vscode.Uri.parse(input, true);
-      // On Windows only absolute drive paths or absolute UNC share paths are local roots.
-      if (!/^file:\/\//i.test(input) || uri.scheme !== 'file' || uri.query || uri.fragment ||
-          (uri.authority ? !/^\/[^/]+/.test(uri.path) : !/^\/[a-zA-Z]:\//.test(uri.path)) ||
-          uri.path.split('/').some(p => p === '.' || p === '..') || /%(?![\da-fA-F]{2})/.test(input)) throw new Error();
+      if (!/^file:\/\//i.test(input) || uri.fragment || !isAbsoluteLocalRoot(resourceOf(uri), process.platform) ||
+          /%(?![\da-fA-F]{2})/.test(input)) throw new Error();
       roots.push(resourceOf(uri));
     } catch { config.errors.push(vscode.l10n.t('additionalRoots contains an invalid absolute local folder URI.')); }
   }

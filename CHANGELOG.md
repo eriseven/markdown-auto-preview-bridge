@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 — 2026-11-30
+
+- Support local desktop VS Code on macOS, including POSIX file URIs in `additionalRoots`.
+- Fix the Windows-only host guard that blocked both automatic and explicit previews on macOS.
+- 支持 macOS 本地桌面版 VS Code，以及额外预览目录中的 POSIX 文件 URI。
+- 修复仅允许 Windows 的平台检查导致 macOS 自动及手动预览均被拦截的问题。
+
 ## 0.1.5 — 2026-11-28
 
 - Prepare the first Marketplace release under publisher `eriseven`, with an original icon and repository/support links.

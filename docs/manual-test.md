@@ -3,6 +3,15 @@
 仅在隔离 VS Code 配置中测试。自动脚本可生成目录；不要用真实用户文件做 dirty/失败实验。
 本表是待执行步骤，不是通过记录。测试编号严格沿用设计文档 T01—T23。
 
+## macOS 回归
+
+- 使用本地桌面版 VS Code，确认 MPE 已启用、工作区可信；命令面板快捷键为 `Cmd+Shift+P`。
+- 等待扩展激活后新打开 Markdown 文件，确认自动进入 MPE；启动时恢复的源码标签仍应保留。
+- 对启动时已打开的源码执行“Markdown：立即用 MPE 预览”，确认不再返回 `UNSUPPORTED_HOST`。
+- 将额外目录配置为 `file:///Users/用户名/文档目录`，验证目录范围和中文、空格、`#`、`%` 文件名（URI 中特殊字符需编码）。
+- 执行下述数据保护和真实渲染检查；远程窗口及网页版仍不支持，不应绕过宿主保护。
+- `npm run test:integration` 默认使用 `/Applications/Visual Studio Code.app` 与用户目录下的 MPE 0.8.41；不同安装位置可设置 `VSCODE_EXECUTABLE_PATH`、`MPE_EXTENSION_PATH`。
+
 ## 真实 MPE 渲染 / T01、T17、T23
 
 1. MPE 0.8.41；记录 VS Code、有效 previewMode、MPE 自动预览设置和 editorAssociations。

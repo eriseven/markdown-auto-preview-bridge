@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { eligibility, EligibilityContext } from '../../src/domain/eligibility';
 import { DEFAULT_CONFIG, Resource, Snapshot } from '../../src/domain/types';
-import { UriPolicy, isMarkdown } from '../../src/services/uriPolicy';
+import { UriPolicy, isAbsoluteLocalRoot, isMarkdown } from '../../src/services/uriPolicy';
 import { SessionState } from '../../src/services/sessionState';
 
 function resource(path: string, scheme = 'file'): Resource {
@@ -15,6 +15,32 @@ function context(): EligibilityContext {
     positioned: false, tabs: [tab], groups: [1], documents: new Map([[a.key, { dirty: false, version: 1 }]]), diffKeys: new Set() };
   return { config: { ...DEFAULT_CONFIG }, snapshot, protection: {}, inScope: true };
 }
+void test('macOS POSIX paths support scope, Unicode and encoded-character filenames', () => {
+  const root = resource('/Users/test/资料 # %');
+  const p = new UriPolicy(DEFAULT_CONFIG, [root]);
+  assert.equal(p.matches(resource(`${root.path}/中文 空格 # %.md`)), true);
+  assert.equal(p.matches(resource(`${root.path}/nested/a.markdown`)), true);
+  for (const path of [`${root.path}2/a.md`, `${root.path}/node_modules/a.md`, `${root.path}/.git/a.md`]) {
+    assert.equal(p.matches(resource(path)), false, path);
+  }
+  assert.equal(new UriPolicy(DEFAULT_CONFIG, [resource('/')]).matches(resource('/a.md')), true);
+});
+void test('additional roots follow platform path rules and reject unsafe resources', () => {
+  assert.equal(isAbsoluteLocalRoot(resource('/Users/test/资料 # %'), 'darwin'), true);
+  assert.equal(isAbsoluteLocalRoot(resource('/'), 'darwin'), true);
+  assert.equal(isAbsoluteLocalRoot(resource('relative/path'), 'darwin'), false);
+  assert.equal(isAbsoluteLocalRoot({ ...resource('/share'), authority: 'server' }, 'darwin'), false);
+  assert.equal(isAbsoluteLocalRoot(resource('/C:/docs'), 'win32'), true);
+  assert.equal(isAbsoluteLocalRoot({ ...resource('/share/docs'), authority: 'server' }, 'win32'), true);
+  assert.equal(isAbsoluteLocalRoot(resource('/Users/test'), 'win32'), false);
+  assert.equal(isAbsoluteLocalRoot(resource('/C:relative'), 'win32'), false);
+  for (const platform of ['win32', 'darwin'] as const) {
+    assert.equal(isAbsoluteLocalRoot(resource('/C:/docs/../other'), platform), false);
+    assert.equal(isAbsoluteLocalRoot(resource('/C:/docs/./other'), platform), false);
+    assert.equal(isAbsoluteLocalRoot({ ...resource('/C:/docs'), query: 'q' }, platform), false);
+    assert.equal(isAbsoluteLocalRoot(resource('/C:/docs', 'https'), platform), false);
+  }
+});
 void test('default range, empty include, excludes, longest root and segment boundary', () => {
   const root = resource('/C:/docs');
   const p = new UriPolicy(DEFAULT_CONFIG, [root]);
@@ -80,6 +106,12 @@ void test('explicit bypasses automation preferences but never safety checks', ()
   assert.deepEqual(eligibility(c), { allowed: false, reason: 'DIRTY' });
   c.snapshot.trusted = false;
   assert.deepEqual(eligibility(c), { allowed: false, reason: 'UNTRUSTED' });
+});
+void test('unsupported hosts block both automatic and explicit preview', () => {
+  const c = context(); c.snapshot.supportedHost = false;
+  assert.deepEqual(eligibility(c), { allowed: false, reason: 'UNSUPPORTED_HOST' });
+  c.explicit = true;
+  assert.deepEqual(eligibility(c), { allowed: false, reason: 'UNSUPPORTED_HOST' });
 });
 void test('session protections survive pause/resume and capacity never evicts', () => {
   const state = new SessionState(2);

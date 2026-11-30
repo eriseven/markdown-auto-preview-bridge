@@ -17,7 +17,7 @@ const descriptions: Record<Reason, string> = {
   UNTRUSTED: 'Trust this workspace before opening MPE previews.',
   NOT_TEXT_TAB: 'Select a Markdown source tab or an MPE custom editor tab first.',
   UNSUPPORTED_SCHEME: 'Only local Markdown file URIs without query strings are supported.',
-  UNSUPPORTED_HOST: 'This version supports local desktop VS Code on Windows only.',
+  UNSUPPORTED_HOST: 'This version supports local desktop VS Code on Windows and macOS only.',
   STATE_CAPACITY: 'Session protection storage is full. Auto preview is paused; reload the window.',
   INVALID_ARGUMENT: 'This command only accepts the current Markdown tab. Select it first.',
   DISABLED: 'Auto preview is disabled in settings.',

@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { spawnSync } from 'node:child_process';
+import { homedir } from 'node:os';
+import { existsSync } from 'node:fs';
 import { downloadAndUnzipVSCode, runTests } from '@vscode/test-electron';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -13,14 +15,18 @@ const suitePath = path.join(root, `dist/${mode}.cjs`);
 if (mode !== 'p0') await build({ entryPoints: [path.join(root, `test/integration/${suite}.ts`)],
   outfile: suitePath, bundle: true, platform: 'node', format: 'cjs', target: 'node18', external: ['vscode'] });
 const version = process.env.VSCODE_TEST_VERSION ?? '1.148.0';
-const mpe = process.env.MPE_EXTENSION_PATH ?? path.join(process.env.USERPROFILE ?? '', '.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.41');
+const mpe = process.env.MPE_EXTENSION_PATH ?? path.join(homedir(), '.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.41');
 const localCode = process.env.VSCODE_EXECUTABLE_PATH ?? (version === '1.148.0'
-  ? path.join(process.env.LOCALAPPDATA ?? '', 'Programs/Microsoft VS Code/Code.exe') : undefined);
+  ? process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA ?? '', 'Programs/Microsoft VS Code/Code.exe')
+    : process.platform === 'darwin' ? ['Code', 'Electron']
+      .map(name => `/Applications/Visual Studio Code.app/Contents/MacOS/${name}`).find(existsSync) : undefined
+  : undefined);
 await mkdir(path.join(root, '.test-runtime'), { recursive: true });
 await mkdir(path.join(root, 'artifacts'), { recursive: true });
-const sandbox = await mkdtemp(path.join(root, '.test-runtime', `${mode}-${version}-`));
+// macOS Unix-domain sockets have a short path limit; keep the user-data path compact.
+const sandbox = await mkdtemp(path.join(root, '.test-runtime', process.platform === 'darwin' ? 't-' : `${mode}-${version}-`));
 const extensions = path.join(sandbox, 'extensions');
-const userData = path.join(sandbox, 'user-data');
+const userData = path.join(sandbox, process.platform === 'darwin' ? 'u' : 'user-data');
 const home = path.join(sandbox, 'home');
 const workspace = path.join(sandbox, 'workspace');
 await mkdir(path.join(userData, 'User'), { recursive: true });

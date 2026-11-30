@@ -11,7 +11,7 @@
   "Trust this workspace before opening MPE previews.": "請先信任目前工作區，再開啟 MPE 預覽。",
   "Select a Markdown source tab or an MPE custom editor tab first.": "請先選取 Markdown 原始碼或 MPE 自訂編輯器索引標籤。",
   "Only local Markdown file URIs without query strings are supported.": "僅支援不帶查詢參數的本機 Markdown 檔案 URI。",
-  "This version supports local desktop VS Code on Windows only.": "目前版本僅支援 Windows 本機桌面版 VS Code。",
+  "This version supports local desktop VS Code on Windows and macOS only.": "目前版本僅支援 Windows 和 macOS 本機桌面版 VS Code。",
   "Session protection storage is full. Auto preview is paused; reload the window.": "本工作階段保護記錄已滿，自動預覽已暫停；請重新載入視窗。",
   "This command only accepts the current Markdown tab. Select it first.": "此命令僅處理目前 Markdown 索引標籤，請先選取目標。",
   "Auto preview is disabled in settings.": "設定中已停用自動預覽。",
